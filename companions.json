@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "description": "Verified companion open-source Agent Skills that pair with adhd-cross-domain-cram. Installed on demand from upstream repositories to respect upstream licenses and avoid vendoring bloat.",
+  "companions": [
+    {
+      "id": "adhd-study-coach",
+      "repo": "https://github.com/itsAalaa7/adhd-study-coach.git",
+      "pinned_sha": "eec0489",
+      "license": "MIT",
+      "role": "Micro-chunk teaching, spaced-repetition warm-ups, and plain-text Progress Card persistence for ADHD working-memory continuity.",
+      "skill_subpaths": ["claude-ai-skill/adhd-study-coach"],
+      "recommended": true
+    },
+    {
+      "id": "universal-exam-cram-coach",
+      "repo": "https://github.com/ZeKaiNie/universal-examprep-skill.git",
+      "pinned_sha": "5a9e16c",
+      "license": "MIT",
+      "role": "Citation-grounded exam coaching, anti-hallucination grading, mistake logging, and cheat-sheet compilation.",
+      "skill_subpaths": ["skills/universal-exam-cram-coach"],
+      "recommended": true
+    },
+    {
+      "id": "feynman-technique",
+      "repo": "https://github.com/guicortei/feynman-technique.git",
+      "pinned_sha": "7905e9b",
+      "license": "MIT",
+      "role": "Mechanism-before-name explanations, single-analogy discipline, and kitchen-table to specialist ladders.",
+      "skill_subpaths": ["skills/feynman-technique"],
+      "recommended": true
+    },
+    {
+      "id": "feynman-skill",
+      "repo": "https://github.com/alchaincyf/feynman-skill.git",
+      "pinned_sha": "7e88fc4",
+      "license": "MIT",
+      "role": "Chinese-language Feynman mental models and anti-self-deception checks distinguishing terminology memorization from mechanism mastery.",
+      "skill_subpaths": ["."],
+      "recommended": true
+    },
+    {
+      "id": "socratic-tutor",
+      "repo": "https://github.com/janestreet/agent_skills.git",
+      "pinned_sha": "45a7e47",
+      "license": "MIT",
+      "role": "Single-question anti-spoiler Socratic drills with 0-to-5 mastery diagnostics.",
+      "skill_subpaths": ["socratic-tutor"],
+      "recommended": true
+    },
+    {
+      "id": "claude-code-adhd-skills",
+      "repo": "https://github.com/Citability/claude-code-adhd-skills.git",
+      "pinned_sha": "6703cac",
+      "license": "MIT",
+      "role": "Executive-function gap bridging (mirror, standing, librarian) to counter ADHD progress distortion and task ambiguity.",
+      "skill_subpaths": ["librarian", "mirror", "standing"],
+      "recommended": false
+    },
+    {
+      "id": "flashcards",
+      "repo": "https://github.com/jalliet/flashcards.git",
+      "pinned_sha": "cd2d44c",
+      "license": "UNSPECIFIED (upstream pull only; do not redistribute)",
+      "role": "Bloom-taxonomy and minimum-information atomic Anki TSV flashcard generation.",
+      "skill_subpaths": ["."],
+      "recommended": true
+    },
+    {
+      "id": "study-skill",
+      "repo": "https://github.com/mordor-forge/study-skill.git",
+      "pinned_sha": "4a2ae45",
+      "license": "UNSPECIFIED (upstream pull only; do not redistribute)",
+      "role": "ADHD-aware interactive study loops and FSRS spaced-repetition patterns.",
+      "skill_subpaths": ["."],
+      "recommended": false
+    }
+  ]
+}
