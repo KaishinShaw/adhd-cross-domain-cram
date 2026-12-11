@@ -1,39 +1,38 @@
-# Cross-Domain Isomorphism Mapping Guide
+# Selective Cross-Domain Analogy Guide
 
 ## Objective
 
-Convert an unfamiliar target curriculum into compact structural weights rooted in the learner's native discipline. When working memory is constrained, storing 11 structural analogies and decoding terminology on demand outperforms brute-force memorization of 100 disconnected paragraphs.
+Lower the comprehension barrier for genuinely complex or counter-intuitive mechanisms by anchoring them to intuition from the learner's home discipline, while keeping straightforward definitions and factual lists clean, direct, and free of forced metaphors.
 
-## Validity Rules for a Structural Mapping
+## The Selectivity Rule (Use Analogies Where They Pay Off)
 
-A useful mapping satisfies three strict criteria:
+Forced 1-to-1 mapping of every bullet point creates analogy bloat and doubles working-memory cost (the learner ends up memorizing both the target definition and an artificial metaphor). Apply a strict two-bucket triage:
 
-1. **Direction-preserving mechanics.** Changing an input variable in the home primitive must predict the exact direction of change in the target concept. If raising price lowers demand less sharply for essential care, mapping elasticity to log-derivative sensitivity ($\partial \ln Q / \partial \ln P$) preserves magnitude and sign. A loose poetic metaphor fails this test and should be discarded.
-2. **Failure-mode correspondence.** Good mappings predict where the target system breaks. Mapping fee-for-service and DRG reimbursement to different loss functions immediately predicts why FFS overfits service volume (unnecessary diagnostics) while DRG overfits per-case cost (premature discharge or dumping complex patients).
-3. **Explicit seam warning.** Every analogy breaks at a boundary. State the one place where the target discipline diverges from the home primitive so the learner never writes an erroneous transfer claim on the exam.
+- **Use a home-domain analogy** when a concept involves multi-variable coupling, nonlinear sensitivity, feedback instability, distribution shift, conservation boundaries, or counterfactual causal identification.
+- **Skip the analogy and write direct prose** when a concept is an institutional taxonomy, a plain accounting rule, a historical timeline, or a straightforward definition that is clearer on its own with one concrete real-world example.
 
-## Domain Anchor Patterns
+## Validity Rules for a Structural Analogy
 
-Use the table matching the learner's home field as a starting vocabulary:
+When an analogy earns its place, it must satisfy three criteria:
 
-| Learner Home Field | High-Leverage Native Primitives | Strong Target Transfers |
+1. **Direction-preserving mechanics.** Changing an input variable in the home primitive must predict the exact direction of change in the target system. Mapping inelastic medical care ($|E_d| < 1$) to a high-stiffness steel column (large price stress causes minimal demand strain) preserves both sign and magnitude.
+2. **Failure-mode correspondence.** Strong analogies predict how the target system breaks. Mapping a 95% hospital bed occupancy rate to a structure operating at safety factor $SF = 1.0$ immediately explains why zero-redundancy systems look efficient in steady state yet fracture under surge loads.
+3. **Explicit seam warning.** Every analogy breaks at a boundary. State the one point where the target discipline diverges from the physical, computational, or financial primitive so the learner never writes a mistaken transfer claim on the exam.
+
+## Home-Domain Anchor Vocabularies
+
+Select one or blend two rows matching the learner's real background (never invent familiarity the learner does not have):
+
+| Learner Home Field | High-Leverage Native Primitives | Complex Target Mechanisms Illuminated |
 | :--- | :--- | :--- |
-| Computer Science / ML | Objective functions, reward hacking, OOD shift, policy drift, DAG topological flow, Pareto frontier, discount factor $\gamma$, A/B testing and confounders, cache vs. throughput trade-offs | Economics, public policy, epidemiology, operations, organizational design, bio-signaling |
-| Physics / Mechanical Engineering | Conservation laws, equilibrium stability, feedback loops, damping, gradients, boundary conditions, hysteresis | Macroeconomics, pharmacology, physiology, climate systems, supply chains |
-| Finance / Quantitative Modeling | Risk pooling, variance reduction, discounting, moral hazard, principal-agent contracts, option value | Healthcare systems, law, insurance, environmental policy, project evaluation |
-| Medicine / Biology | Homeostasis, positive/negative feedback, triage, sensitivity/specificity, dose-response curves, half-life | Machine learning evaluation, systems reliability, cybersecurity, economics |
-
-## Chapter Compression Template
-
-Write every chapter briefing card in the study handbook and quiz engine using exactly four compact slots (target total: under 140 words or 220 Chinese characters):
-
-1. **Native Primitive (1 sentence):** State the structural equivalence directly.
-2. **Real Case Anchor (1 to 2 sentences):** Ground the mechanism in one concrete domain event that appears in lectures or past exams.
-3. **Exam Decoder (3 to 5 bullet keys):** Pair each native insight with the exact target-discipline term expected by graders.
-4. **Trap Boundary (1 sentence):** Name the single most common multiple-choice confusion or analogy seam.
+| Computer Science / ML | Objective functions, reward hacking, OOD shift, policy drift, DAG topological flow, Pareto frontier, discount factor $\gamma$, A/B testing and confounders | Incentive misalignment, insurance failure modes, cost allocation order, multi-objective trade-offs, policy causal inference |
+| Physics / Mechanical Engineering | Stiffness vs. compliance, inertia and thermal capacity, control-volume flow vs. stock, statistical-mechanics ensemble average, damping and positive feedback, safety factor $SF$, differential common-mode rejection (CMRR), bench test vs. road test | Price/supply elasticity, national accounting boundaries, risk pooling via law of large numbers, supplier-induced demand, bed redundancy, efficacy vs. effectiveness, DID causal inference |
+| Finance / Quantitative Modeling | Risk pooling, variance reduction, discounting, moral hazard, principal-agent contracts, option value | Insurance design, capital investment, reimbursement contracts, public-private risk allocation |
+| Medicine / Biology | Homeostasis, positive/negative feedback, triage, sensitivity/specificity, dose-response curves, half-life | Machine learning evaluation, systems reliability, cybersecurity, macro/microeconomic stabilizers |
+| Humanities / Law / Design | Burden of proof, statutory standing, incentive externalities, user-journey friction, constraint trade-offs, institutional checks and balances | Public policy governance, regulatory failure, contract design, system usability and service responsiveness |
 
 ## Anti-Patterns to Reject
 
-- Never force an analogy when a plain factual definition is shorter than the metaphor.
-- Never replace official exam terminology with home-domain jargon in model answers. The home primitive is an internal compression key; the output must always decode back to the grader's exact scoring vocabulary.
-- Never stack multiple analogies for one concept. One faithful mechanism beats three mixed metaphors.
+- Never force an analogy onto every bullet point in a chapter; 2 to 4 crisp analogies per chapter for the hardest mechanisms beat 15 stretched metaphors.
+- Never replace official exam terminology with home-domain jargon in final model answers. Always decode back to the exact scoring language graders expect.
+- Never collapse explanations into cryptic 8-word fragments when the learner has zero prior lectures; write smooth causal prose that bridges intuition cleanly to formal definitions.

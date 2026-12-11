@@ -10,10 +10,11 @@ An execution-first study engineering skill for learners who bring strong intuiti
 ## Core Design Principles
 
 1. **Audit raw evidence before accepting assumed priorities.** Learners who skipped lectures often guess file importance by filename. Inspect actual character counts, image ratios, creation dates, and exam years first, then challenge wrong rankings with concrete data.
-2. **Compress unfamiliar terminology into home-domain invariants.** Working memory fails when asked to cold-store dozens of unrelated definitions. Map each target chapter to a structural primitive the learner already understands natively (for example, elasticity as log-derivative gradient, supplier-induced demand as reward hacking, discount rate as reinforcement learning gamma). During an exam, the learner reconstructs standard prose from compact mental weights.
-3. **Externalize executive function into a single entry point.** Multiple files and two-hour study blocks trigger avoidance and decision paralysis. Route the entire workflow through one dashboard (`study/index.html`) showing one 15-to-20-minute micro-sprint at a time, backed by a plain-text `PROGRESS_CARD.md` so session resets never lose state.
-4. **Enforce short-cycle active recall over passive reading.** Passive rereading produces an illusion of competence and collapses under closed-book stress. Every micro-sprint alternates 5 minutes of mechanism encoding with 10 minutes of single-card active recall, re-queuing missed items within 3 questions until answered correctly twice in a row.
-5. **Protect declarative sleep consolidation.** Pulling an all-nighter before a conceptual exam degrades prefrontal retrieval more than 4 extra hours of cramming can recover. Cap daytime execution and schedule a continuous 7-hour sleep window whenever total lead time exceeds 18 hours.
+2. **Apply cross-domain analogies selectively to complex mechanisms.** Working memory fails when asked to cold-store opaque multi-variable dynamics. Map genuinely counter-intuitive mechanisms onto structural primitives from the learner's home discipline (such as CS, physics/mechanical engineering, finance, or biology), while explaining straightforward definitions and factual lists directly in clear prose with real-world examples. Never force artificial analogies onto simple terms.
+3. **Trade tokens for clarity without creating a single-page wall of text.** Ultra-terse telegram bullets raise cognitive load for zero-background learners because they hide causal links. Write full, flowing, first-principles prose and isolate each chapter into its own dedicated readable page (`study/chapters/ch01.html` through `chNN.html`), delegating chapter authoring across parallel subagents (Map-Reduce) so every chapter gets full context attention.
+4. **Externalize executive function into a single entry point.** Multiple folders and two-hour study blocks trigger avoidance and decision paralysis. Route the entire workflow through one dashboard (`study/index.html`) showing one 15-to-20-minute micro-sprint at a time, backed by a plain-text `PROGRESS_CARD.md` so session resets never lose state.
+5. **Enforce short-cycle active recall over passive reading.** Passive rereading produces an illusion of competence and collapses under closed-book stress. Every micro-sprint alternates reading one focused chapter page with single-card active recall featuring full distractor-level explanations, re-queuing missed items within 3 questions until answered correctly twice in a row.
+6. **Protect declarative sleep consolidation.** Pulling an all-nighter before a conceptual exam degrades prefrontal retrieval more than 4 extra hours of cramming can recover. Cap daytime execution and schedule a continuous 7-hour sleep window whenever total lead time exceeds 18 hours.
 
 ## Workflow
 
@@ -41,27 +42,27 @@ Write a deterministic extraction script using standard library tools and local s
 - `corpus/tier1/` through `corpus/tier4/`: Markdown files ordered strictly by exam signal strength, preserving PDF color tags or author emphasis markers.
 - `notebooklm_pack/`: 8 to 12 highest-signal source files renamed cleanly for 30-second upload to Google NotebookLM web UI, enabling passive audio review during meals, showers, and commutes without wasting time configuring unofficial API wrappers.
 
-### Phase 3: Cross-Domain Isomorphism Mapping
+### Phase 3: Selective Cross-Domain Analogy Design
 
 Read [references/isomorphism-mapping-guide.md](references/isomorphism-mapping-guide.md) before writing study guides.
 
-For every chapter or lecture unit in the syllabus, construct one four-column anchor before summarizing details:
-1. Target chapter and exam question types.
-2. Home-domain structural primitive (exact mechanism, avoiding vague metaphors).
-3. One concrete real-world domain case that forces the mechanism into focus.
-4. Boundary conditions and common multiple-choice traps.
+Audit each chapter and separate concepts into two buckets before drafting:
+- **Complex multi-variable mechanisms** (nonlinear sensitivity, feedback loops, information asymmetry, conservation constraints, causal confounding): pair with one faithful home-domain analogy plus an explicit seam warning where the analogy stops applying.
+- **Straightforward definitions, taxonomies, and policy lists**: explain directly in clear, natural prose anchored by concrete domain cases rather than forcing artificial metaphors.
 
-### Phase 4: Build ADHD-Safe Study Artifacts
+### Phase 4: Parallel Deep Chapter Authoring and ADHD-Safe Artifacts
 
 Read [references/adhd-ux-and-microsprint.md](references/adhd-ux-and-microsprint.md) for layout, focus-mode, and Leitner queue specifications.
 
-Deliver six decoupled artifacts inside `study/`, matching each format to the right rendering engine:
-1. `study/index.html`: Single executive-function dashboard with one visible next action, built-in 15-minute sprint / 3-minute break timer, clickable links to all materials, and `localStorage` sprint checklist.
+For courses with 6+ chapters, fan out chapter authoring across parallel subagents (1 to 2 chapters per subagent, zero overlapping write paths, each reading strictly its assigned corpus slices) to maximize prose depth and avoid context dilution, then assemble and verify deterministically in the coordinator.
+
+Deliver decoupled offline artifacts inside `study/`:
+1. `study/index.html`: Single executive-function dashboard with one visible next action, built-in 15-minute sprint / 3-minute break timer, direct chapter grid, and `localStorage` sprint checklist.
 2. `study/00-exam-heatmap.html`: Cross-tabulated past-exam frequency table with sorting and filtering, plus a full scoring-point breakdown of the most recent exam paper.
-3. `study/01-handbook.html`: Chapter-by-chapter compact handbook structured around the home-domain isomorphism, one domain case, color-tagged definitions, and reusable essay skeletons. Include a dedicated confusable-pairs comparison table whenever multiple-choice questions are confirmed.
-4. `study/02-calculation-playbook.html`: Minimal formula and worked-example sheet covering quantitative question patterns (or a 30-minute recognition sheet when calculation weight is uncertain).
-5. `study/03-mindmap.html`: Collapsible 3-to-4-level interactive mind map so the learner expands only the active chapter without facing a wall of text.
-6. `study/04-cram-quest.html` + `study/05-anki-flashcards.tsv`: Single-card focus-mode offline quiz app featuring 30-second briefing cards, browser Web Speech API read-aloud for dual-channel encoding, and a 3-item re-queue rule for missed questions, paired with atomic minimum-information Anki TSV cards.
+3. `study/chapters/ch01.html` .. `chNN.html` (deep readable guides, 2,500 to 4,200 characters per chapter of flowing causal prose + cases + worked exam answers + prev/next/quiz navigation) paired with a compact quick-review sheet (`study/01-handbook.html`) for the final 10 minutes before the exam.
+4. `study/02-calculation-playbook.html`: Step-by-step formula and worked-example sheet covering quantitative patterns.
+5. `study/03-mindmap.html`: 100% offline collapsible interactive SVG mind map so the learner expands only the active chapter.
+6. `study/04-cram-quest.html` + `study/05-anki-flashcards.tsv`: Single-card focus-mode offline quiz app (8 to 10 questions per chapter, rich explanations detailing both why the right answer holds and why distractors fail, Web Speech read-aloud, and a 3-item Leitner re-queue rule) paired with atomic Anki TSV cards.
 
 ### Phase 5: Live Single-Question Socratic Loop
 
@@ -78,7 +79,7 @@ During interactive review sessions:
 
 Apply these prose standards across all generated study pages and dialogue:
 - Write with first-principles precision: every sentence must carry a concrete mechanism, citation, threshold, or structural distinction.
-- Keep paragraphs short (1 to 3 sentences) and scannable to respect working-memory limits.
+- Favor flowing, complete causal explanations over cryptic telegram fragments. Keep each paragraph focused on one coherent causal step (3 to 5 crisp sentences) and split chapters across separate pages so depth never turns into an intimidating wall of text.
 - Keep punctuation clean: avoid excessive em-dashes and decorative quotation marks.
 - Use direct causal logic: avoid empty rhetorical contrast templates that burn tokens without adding mechanism.
 

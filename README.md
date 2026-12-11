@@ -17,20 +17,19 @@ This skill turns any coding-capable AI agent (Antigravity, Claude Code, Codex, G
 | Failure Mode | Engineering Countermeasure | Concrete Artifact |
 | :--- | :--- | :--- |
 | Disorganized archive & wrong priorities | Read-only forensic audit of char counts, image ratios, exam years, and PDF font color tags before extraction | `scripts/inspect_materials.py`, `corpus/tier1..4/`, `SKIPPED_NOISE.txt` |
-| Cold memorization overload | Cross-domain structural isomorphism mapping target concepts onto native primitives from the learner's home field | Chapter isomorphism anchor table in `study/01-handbook.html` |
+| Opaque complex mechanisms & cryptic shorthand | Selective cross-domain analogies (CS, Physics/Mechanical, Finance, Medicine, Law) for non-obvious mechanisms only, written in full flowing per-chapter pages via parallel subagents | `study/chapters/ch01..chNN.html`, `references/isomorphism-mapping-guide.md` |
 | Startup friction & tab sprawl | Single executive-function hub displaying one 15-minute micro-sprint at a time plus plain-text session state | `study/index.html`, `study/PROGRESS_CARD.md` |
-| Rapid memory decay & attention drift | Single-card focus UI, Web Speech dual-channel audio, and 3-question Leitner re-queue for missed items | `study/04-cram-quest.html`, `study/05-anki-flashcards.tsv` |
+| Rapid memory decay & attention drift | Single-card focus UI, distractor-level explanations, Web Speech audio, and 3-question Leitner re-queue | `study/04-cram-quest.html`, `study/05-anki-flashcards.tsv` |
 
-### Example: Cross-Domain Compression (CS -> Health Economics)
+### Example: Selective Cross-Domain Analogies (Physics / Mechanical + CS -> Health Economics)
 
-When a computer science student enters a closed-book Health Economics exam with zero economics or public health background, memorizing prose definitions from scratch fails. Mapping 11 lectures onto systems primitives turns rote memorization into weight compression and on-the-fly decoding:
+Instead of forcing an analogy onto every definition, map only genuinely counter-intuitive multi-variable mechanisms onto intuitive home-domain primitives, while explaining straightforward definitions directly in plain prose:
 
-- **Price elasticity** maps to log-derivative sensitivity ($\partial \ln Q / \partial \ln P$). Hemodialysis has $|E_d| < 1$ (steep, inelastic load); elective procedures have $|E_d| > 1$.
-- **Supplier-induced demand (SID)** maps to reward hacking under a misaligned objective function (fee-for-service links provider revenue directly to procedure volume).
-- **Adverse selection vs. moral hazard** maps cleanly to pre-contract OOD distribution shift versus post-contract policy drift.
-- **Provider payment methods (FFS / DRG / Capitation / Global Budget)** map to four distinct loss functions that induce predictable overfitting behaviors (over-treatment, patient dumping or split admissions, under-service).
-- **Discount rate and NPV** map directly to the reinforcement learning discount factor $\gamma = 1/(1+r)$.
-- **Policy impact evaluation with baseline data and DID** maps directly to A/B testing with pre-treatment controls to separate treatment effect from secular trend confounders.
+- **Price & supply elasticity (Physics/Mechanical)** maps to **stiffness vs. compliance** and **system inertia**: life-saving hemodialysis ($|E_d| < 1$) behaves like a stiff steel column where large price stress causes minimal demand strain; hospital supply has low elasticity because training doctors (8+ years) and building beds give the system huge inertia with no storage accumulator.
+- **Total Health Expenditure boundaries (Mechanical Control Volume)** maps to **flow vs. stock**: annual national health accounts measure the service flow rate crossing the control volume during the year, which immediately explains why warehoused drugs (stock), newly bought machine principal (counted via depreciation flow), and patient meals (non-medical energy) are excluded.
+- **95% hospital bed occupancy (Mechanical Safety Factor)** maps to operating at **safety factor $SF = 1.0$**: zero slack looks maximally efficient in steady state yet guarantees brittle collapse under epidemic surge loads.
+- **Supplier-induced demand & payment schemes (Control Theory / ML)** maps to **positive feedback / reward hacking** under different loss functions: FFS rewards volume, DRG rewards per-case cost cutting (creating upcoding and patient dumping risks), and capitation rewards prevention.
+- **Policy DID causal inference (Physics / Signal Processing / CS)** maps to a **differential amplifier's common-mode rejection (CMRR)** and **A/B testing**: baseline pre-treatment data and a parallel control group cancel common time drift so only the net policy signal remains.
 
 ## Repository Layout
 

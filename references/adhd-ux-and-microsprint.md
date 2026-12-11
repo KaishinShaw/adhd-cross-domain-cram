@@ -10,12 +10,12 @@ Executive dysfunction strikes hardest at transitions: choosing what to open, swi
 - Embed a lightweight two-state timer (15 minutes work, 3 minutes physical reset) directly in the header so the learner never opens a phone or external timer app that invites distraction.
 - Persist sprint checkmarks in browser `localStorage` and mirror milestone state into plain-text `study/PROGRESS_CARD.md` so the agent and learner share identical memory across sessions.
 
-### 2. Anti-Wall-of-Text Visual Constraints
+### 2. Anti-Wall-of-Text Without Anti-Readability Compression
 
-- Cap prose paragraphs at 1 to 3 sentences.
-- Separate concepts into visually distinct blocks with high contrast and generous whitespace.
-- Use collapsible trees (`mindmap-zh`) or tabbed chapters so the learner only looks at the active chapter.
-- Pair visual cues with structural badges (for example, color plus text tag `[红·名解]`, never color alone).
+- Avoid both extremes: dumping 40,000 characters onto one endless page triggers ADHD avoidance, while compressing 11 chapters into cryptic telegram bullets forces zero-background learners to guess missing causal steps.
+- **Solution: Per-chapter standalone readable pages (`study/chapters/ch01.html` .. `chNN.html`).** Give each chapter 2,500 to 4,200 characters of flowing, first-principles prose, grounded policy stories, worked examples, and single-choice distractor breakdowns, paired with clean top/bottom navigation (`Dashboard` / `Prev` / `Next` / `Practice This Chapter's 10 Questions`). Keep a separate compact quick-review sheet for the final 10 minutes before the exam.
+- Use clear section cards, generous whitespace, collapsible mind maps, and structural badges (`[红·名解]`, never color alone).
+- For multi-chapter courses (6+ units), delegate authoring across parallel subagents (1 to 2 chapters per worker, zero overlapping write targets) so each chapter receives full un-diluted context attention before deterministic assembly and independent verification.
 
 ### 3. Single-Card Focus Mode and Short-Cycle Leitner Queue (`study/04-cram-quest.html`)
 
@@ -45,6 +45,7 @@ Keep this file under 40 lines so both the learner and any fresh agent session ca
 # Progress Card
 
 - Exam: <Course Name> | Start: <YYYY-MM-DD HH:MM> | Format: <Question Types>
+- Home Domain(s): <e.g., CS + Physics/Mechanical Engineering>
 - Current Sprint: Sprint <N> / <Total>
 - Next Single Action: <One concrete 15-min task>
 
